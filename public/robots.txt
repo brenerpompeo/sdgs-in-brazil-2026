@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sdgsinbrazil.pactoglobal.org.br/sitemap.xml

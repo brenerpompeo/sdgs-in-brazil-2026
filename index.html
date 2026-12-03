@@ -2,32 +2,107 @@
 <html lang="pt-BR" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="https://sdgsinbrazil.vercel.app/assets/logo.png" />
-    <link rel="shortcut icon" href="https://sdgsinbrazil.vercel.app/assets/logo.png" />
-    <link rel="apple-touch-icon" href="https://sdgsinbrazil.vercel.app/assets/logo.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SDGs in Brazil 2026 | 18 de Setembro • Sede da ONU • Nova York</title>
+    <meta name="theme-color" content="#05070f" />
+
+    <!-- Valores da home em PT-BR. Em cada rota, src/seo.ts atualiza título,
+         descrição, canonical e Open Graph conforme a página e o idioma. -->
+    <title>SDGs in Brazil | Pacto Global da ONU – Rede Brasil na Sede da ONU</title>
+    <meta name="description" content="Fórum de lideranças empresariais brasileiras na Sede das Nações Unidas, em Nova York, na semana da Assembleia Geral da ONU. Reviva a edição 2026 e seja avisado(a) da edição 2027." />
+    <link rel="canonical" href="https://sdgsinbrazil.pactoglobal.org.br/" />
+
     <!-- Adopt Cookie Consent Tag -->
     <meta name="adopt-website-id" content="48adaa98-5696-4981-a2ff-49ee6544e945" />
     <script src="https://tag.goadopt.io/injector.js?website_code=48adaa98-5696-4981-a2ff-49ee6544e945" class="adopt-injector"></script>
 
-    <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
+    <!-- Open Graph / WhatsApp / Facebook / LinkedIn
+         TODO(comunicação): og-image.jpg tem "18 de setembro de 2026" embutido.
+         Trocar por uma arte perene (1200x630) e versionar o nome do arquivo. -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://sdgsinbrazil.vercel.app/" />
-    <meta property="og:title" content="SDGs in Brazil 2026" />
-    <meta property="og:description" content="18 de Setembro de 2026 • Sede da ONU • Nova York. Liderança empresarial brasileira na ante-sala da 81ª Assembleia Geral da ONU." />
-    <meta property="og:image" content="https://sdgsinbrazil.vercel.app/assets/og-image.jpg" />
-    <meta property="og:image:secure_url" content="https://sdgsinbrazil.vercel.app/assets/og-image.jpg" />
+    <meta property="og:url" content="https://sdgsinbrazil.pactoglobal.org.br/" />
+    <meta property="og:title" content="SDGs in Brazil | Pacto Global da ONU – Rede Brasil na Sede da ONU" />
+    <meta property="og:description" content="Fórum de lideranças empresariais brasileiras na Sede das Nações Unidas, em Nova York, na semana da Assembleia Geral da ONU." />
+    <meta property="og:image" content="https://sdgsinbrazil.pactoglobal.org.br/assets/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://sdgsinbrazil.pactoglobal.org.br/assets/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content="SDGs in Brazil 2026" />
+    <meta property="og:image:alt" content="SDGs in Brazil · Sede da ONU, Nova York" />
+    <meta property="og:site_name" content="SDGs in Brazil" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SDGs in Brazil 2026" />
-    <meta name="twitter:description" content="18 de Setembro de 2026 • Sede da ONU • Nova York" />
-    <meta name="twitter:image" content="https://sdgsinbrazil.vercel.app/assets/og-image.jpg" />
+    <meta name="twitter:title" content="SDGs in Brazil | Pacto Global da ONU – Rede Brasil na Sede da ONU" />
+    <meta name="twitter:description" content="Fórum de lideranças empresariais brasileiras na Sede das Nações Unidas, em Nova York, na semana da Assembleia Geral da ONU." />
+    <meta name="twitter:image" content="https://sdgsinbrazil.pactoglobal.org.br/assets/og-image.jpg" />
+
+    <!-- Dados estruturados: série de eventos + edição 2026 realizada.
+         Ao realizar uma nova edição, acrescente um Event em "subEvent"
+         (passo a passo em docs/RUNBOOK-EDICOES.md). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.pactoglobal.org.br/#organization",
+            "name": "Pacto Global da ONU – Rede Brasil",
+            "alternateName": "UN Global Compact – Brazil Network",
+            "url": "https://www.pactoglobal.org.br",
+            "logo": "https://sdgsinbrazil.pactoglobal.org.br/assets/pacto-global-realizacao.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sdgsinbrazil.pactoglobal.org.br/#website",
+            "name": "SDGs in Brazil",
+            "url": "https://sdgsinbrazil.pactoglobal.org.br/",
+            "inLanguage": ["pt-BR", "en-US"],
+            "publisher": { "@id": "https://www.pactoglobal.org.br/#organization" }
+          },
+          {
+            "@type": "EventSeries",
+            "@id": "https://sdgsinbrazil.pactoglobal.org.br/#series",
+            "name": "SDGs in Brazil",
+            "description": "Fórum de lideranças empresariais brasileiras na Sede das Nações Unidas, em Nova York, na semana da Assembleia Geral da ONU.",
+            "url": "https://sdgsinbrazil.pactoglobal.org.br/",
+            "organizer": { "@id": "https://www.pactoglobal.org.br/#organization" },
+            "subEvent": [{ "@id": "https://sdgsinbrazil.pactoglobal.org.br/2026#event" }]
+          },
+          {
+            "@type": "Event",
+            "@id": "https://sdgsinbrazil.pactoglobal.org.br/2026#event",
+            "name": "SDGs in Brazil 2026 — Rumo a 2030: O Tempo da Prova",
+            "description": "Edição 2026 do SDGs in Brazil, realizada na Sede da ONU, em Nova York, na semana da 81ª Assembleia Geral da ONU.",
+            "url": "https://sdgsinbrazil.pactoglobal.org.br/2026",
+            "startDate": "2026-09-18T10:00:00-04:00",
+            "endDate": "2026-09-18T20:30:00-04:00",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "inLanguage": ["pt-BR", "en-US"],
+            "image": "https://sdgsinbrazil.pactoglobal.org.br/assets/og-image.jpg",
+            "superEvent": { "@id": "https://sdgsinbrazil.pactoglobal.org.br/#series" },
+            "organizer": { "@id": "https://www.pactoglobal.org.br/#organization" },
+            "location": {
+              "@type": "Place",
+              "name": "United Nations Headquarters",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "405 E 42nd St",
+                "addressLocality": "New York",
+                "addressRegion": "NY",
+                "postalCode": "10017",
+                "addressCountry": "US"
+              }
+            }
+          }
+        ]
+      }
+    </script>
 
     <!-- Tailwind é compilado no build (postcss.config.js + tailwind.config.js).
          Não usar cdn.tailwindcss.com: ele compila CSS no navegador, atrasa o

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '../i18n/LanguageProvider';
+import { useNextEdition } from '../hooks/useNextEdition';
 
 interface Props {
   onComplete: () => void;
@@ -8,6 +9,7 @@ interface Props {
 
 export const Preloader: React.FC<Props> = ({ onComplete }) => {
   const { t } = useI18n();
+  const next = useNextEdition();
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
 
@@ -40,12 +42,12 @@ export const Preloader: React.FC<Props> = ({ onComplete }) => {
           {/* Top Info */}
           <div className="flex justify-between items-start text-[10px] text-slate-400 uppercase tracking-widest">
             <div>
-              <span className="text-white font-bold block mb-1">SDGs IN BRAZIL 2026</span>
+              <span className="text-white font-bold block mb-1">SDGs IN BRAZIL</span>
               <span>{t.preloader.venue}</span>
             </div>
             <div className="text-right">
-              <span className="text-white font-bold block mb-1">{t.footer.tags.unga}</span>
-              <span>{t.preloader.date}</span>
+              <span className="text-white font-bold block mb-1">{t.phase.nextEdition} · {next.year}</span>
+              <span>{next.dateLabel}</span>
             </div>
           </div>
 

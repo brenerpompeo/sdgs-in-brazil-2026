@@ -32,9 +32,9 @@ interface LanguageProviderProps {
 export function LanguageProvider({ children }: LanguageProviderProps) {
   const [locale, setLocaleState] = useState<Locale>(detectInitialLocale);
 
+  // O título e a descrição dependem da rota: quem os define é useRouteMeta (src/seo.ts).
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = DICTIONARIES[locale].meta.title;
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {

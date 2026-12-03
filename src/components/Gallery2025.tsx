@@ -4,27 +4,25 @@ import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { useI18n } from '../i18n/LanguageProvider';
 
-// Dynamic Auto-Discovery — reads unique photos from /public/assets/sdgs_2025/
-const globImages = (import.meta as any).glob('/public/assets/sdgs_2025/*.{jpg,jpeg,png,webp,JPG,JPEG}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
+import { GALLERY_2025_PHOTOS, type GalleryPhoto } from '../data/gallery2025';
 
-interface PhotoItem {
-  id: number;
-  src: string;
-}
+type PhotoItem = GalleryPhoto;
 
 const CARD_WIDTH = 420;
 const CARD_GAP = 0;
 
-export const Gallery2025: React.FC = () => {
+interface Gallery2025Props {
+  /** id da seção (âncora). Home: "galeria-2025"; página /2025: "galeria". */
+  id?: string;
+}
+
+/** Galeria oficial da EDIÇÃO 2025 — rotulada como tal em todos os textos. */
+export const Gallery2025: React.FC<Gallery2025Props> = ({ id = 'galeria-2025' }) => {
   const { t } = useI18n();
   const trackRef = useRef<HTMLDivElement>(null);
   const constraintsRef = useRef<HTMLDivElement>(null);
 
-  const [photos, setPhotos] = useState<PhotoItem[]>([]);
+  const photos = GALLERY_2025_PHOTOS;
   const [activePhoto, setActivePhoto] = useState<PhotoItem | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [trackWidth, setTrackWidth] = useState(0);
@@ -38,42 +36,6 @@ export const Gallery2025: React.FC = () => {
   const dragMax = Math.max(0, trackWidth - containerWidth);
   const progress = useTransform(x, [-dragMax, 0], [1, 0]);
   const progressWidth = useTransform(progress, [0, 1], ['0%', '100%']);
-
-  // Interleave photos across 5 buckets so adjacent cards vary between room shots, speaker close-ups, panels, and audience
-  useEffect(() => {
-    const sortedPaths = Object.keys(globImages).sort((a, b) => {
-      const nA = parseInt(a.replace(/\D/g, '')) || 0;
-      const nB = parseInt(b.replace(/\D/g, '')) || 0;
-      return nA - nB;
-    });
-
-    const rawList: PhotoItem[] = sortedPaths.map((path, idx) => {
-      const url = (globImages[path] as string) || path.replace('/public', '.');
-      return { id: idx + 1, src: url.startsWith('/') ? `.${url}` : url };
-    });
-
-    if (rawList.length === 0) {
-      for (let i = 1; i <= 25; i++) {
-        rawList.push({ id: i, src: `./assets/sdgs_2025/sdgs_2025_${i}.jpg` });
-      }
-    }
-
-    // Interleave algorithm
-    const numBuckets = 5;
-    const bucketSize = Math.ceil(rawList.length / numBuckets);
-    const interleaved: PhotoItem[] = [];
-
-    for (let i = 0; i < bucketSize; i++) {
-      for (let b = 0; b < numBuckets; b++) {
-        const index = b * bucketSize + i;
-        if (index < rawList.length) {
-          interleaved.push(rawList[index]);
-        }
-      }
-    }
-
-    setPhotos(interleaved);
-  }, []);
 
   // Measure dimensions for constraint calculation
   const measure = useCallback(() => {
@@ -116,7 +78,7 @@ export const Gallery2025: React.FC = () => {
   }, []);
 
   return (
-    <section id="galeria" className="py-14 sm:py-20 bg-black text-white relative overflow-hidden border-t border-white/10">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-14 sm:py-20 bg-black text-white relative overflow-hidden border-t border-white/10">
       {/* Ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#00A3E0]/10 blur-[200px] pointer-events-none" />
 
@@ -125,7 +87,7 @@ export const Gallery2025: React.FC = () => {
         <span className="text-[11px] font-bold text-[#00A3E0] tracking-[0.3em] uppercase block mb-3 font-mono">
           {t.gallery.eyebrow}
         </span>
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-3">
+        <h2 id={`${id}-title`} className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-3">
           {t.gallery.title}
         </h2>
         <p className="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed font-light">
@@ -156,7 +118,7 @@ export const Gallery2025: React.FC = () => {
             onClick={() => navigate('left')}
             disabled={!canLeft}
             aria-label={t.gallery.prev}
-            className={`w-10 h-10 flex items-center justify-center rounded-full border transition-all duration-200 font-mono text-sm
+            className={`w-11 h-11 flex items-center justify-center rounded-full border transition-all duration-200 font-mono text-sm
               ${canLeft
                 ? 'border-white/20 text-white hover:bg-white hover:text-black hover:border-white'
                 : 'border-white/5 text-white/20 cursor-not-allowed'}`}
@@ -168,7 +130,7 @@ export const Gallery2025: React.FC = () => {
             onClick={() => navigate('right')}
             disabled={!canRight}
             aria-label={t.gallery.next}
-            className={`w-10 h-10 flex items-center justify-center rounded-full border transition-all duration-200 font-mono text-sm
+            className={`w-11 h-11 flex items-center justify-center rounded-full border transition-all duration-200 font-mono text-sm
               ${canRight
                 ? 'bg-white border-white text-black hover:bg-slate-200'
                 : 'border-white/5 text-white/20 cursor-not-allowed bg-transparent'}`}
@@ -200,7 +162,16 @@ export const Gallery2025: React.FC = () => {
           {photos.map((photo) => (
             <div
               key={photo.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`${t.gallery.photoAlt(photo.id)} — ${t.labels.zoomHd}`}
               onClick={() => { if (!isDragging) setActivePhoto(photo); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActivePhoto(photo);
+                }
+              }}
               className="group relative flex-shrink-0 bg-black overflow-hidden border-r border-white/10 last:border-r-0"
               style={{ width: CARD_WIDTH, height: 500 }}
             >
@@ -229,7 +200,7 @@ export const Gallery2025: React.FC = () => {
                 </div>
 
                 <h3 className="text-xl font-extrabold text-white tracking-tight group-hover:text-[#00A3E0] transition-colors duration-300">
-                  SDGs in Brazil 2025
+                  {t.gallery.cardTitle}
                 </h3>
 
                 <p className="text-[11px] font-mono text-slate-400 mt-1 uppercase tracking-wider">
@@ -286,10 +257,10 @@ export const Gallery2025: React.FC = () => {
               <div className="p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-t border-white/10">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-[#00A3E0] tracking-widest uppercase block mb-1">
-                    SEDE DAS NAÇÕES UNIDAS · NOVA YORK
+                    {t.gallery.lightboxVenue}
                   </span>
                   <h3 className="text-base font-extrabold text-white font-mono">
-                    Registro Oficial SDGs in Brazil #{activePhoto.id}
+                    {t.gallery.lightboxTitle(activePhoto.id)}
                   </h3>
                 </div>
                 <a
@@ -298,7 +269,7 @@ export const Gallery2025: React.FC = () => {
                   rel="noopener noreferrer"
                   className="min-h-[44px] px-6 py-2.5 bg-white text-black font-extrabold text-xs tracking-wider uppercase rounded-xl hover:bg-slate-200 transition-colors flex items-center justify-center"
                 >
-                  Abrir em HD ↗
+                  {t.gallery.openHd}
                 </a>
               </div>
             </motion.div>
