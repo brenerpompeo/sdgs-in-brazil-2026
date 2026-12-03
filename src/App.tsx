@@ -1,44 +1,78 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SmoothScroll } from './components/SmoothScroll';
 import { Preloader } from './components/Preloader';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Gallery2025 } from './components/Gallery2025';
-import { Schedule } from './components/Schedule';
-import { Speakers } from './components/Speakers';
-import { PastLeaders } from './components/PastLeaders';
-import { Sponsors } from './components/Sponsors';
-import { Venue } from './components/Venue';
-import { CtaBanner } from './components/CtaBanner';
 import { Footer } from './components/Footer';
-import { SessionModal } from './components/SessionModal';
-import { SessionItem } from './data/scheduleData';
-import { LanguageProvider } from './i18n/LanguageProvider';
+import { LanguageProvider, useI18n } from './i18n/LanguageProvider';
+import { resolveRoute, scheduleScroll, usePath, type RoutePath } from './router';
+import { useRouteMeta } from './seo';
+import { HomePage } from './pages/HomePage';
+import { EditionsPage } from './pages/EditionsPage';
+import { Edition2026Page } from './pages/Edition2026Page';
+import { Edition2025Page } from './pages/Edition2025Page';
 
-export function App() {
-  const [activeSession, setActiveSession] = useState<SessionItem | null>(null);
-  const [loading, setLoading] = useState(true);
+const PAGES: Record<RoutePath, React.FC> = {
+  '/': HomePage,
+  '/edicoes': EditionsPage,
+  '/2026': Edition2026Page,
+  '/2025': Edition2025Page,
+};
+
+/**
+ * Preloader só na PRIMEIRA carga da home, sem âncora e sem preferência por
+ * movimento reduzido. Navegação interna nunca o mostra (o estado inicial é
+ * calculado uma única vez).
+ */
+function shouldShowPreloader(): boolean {
+  if (typeof window === 'undefined') return false;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  return resolveRoute(window.location.pathname) === '/' && !window.location.hash && !reduceMotion;
+}
+
+function AppShell() {
+  const { t } = useI18n();
+  const path = usePath();
+  const [showPreloader, setShowPreloader] = useState(shouldShowPreloader);
+  const Page = PAGES[path];
+
+  useRouteMeta(path);
+
+  // Chegada direta com âncora (ex.: /2026#programacao).
+  useEffect(() => {
+    if (window.location.hash) scheduleScroll(window.location.hash, false);
+  }, []);
+
+  // Cada rota monta seções novas com ScrollTrigger: recalcula as posições.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [path]);
 
   return (
-    <LanguageProvider>
     <SmoothScroll>
-      {loading && <Preloader onComplete={() => setLoading(false)} />}
-      <div className="bg-black text-white min-h-screen">
+      {showPreloader && <Preloader onComplete={() => setShowPreloader(false)} />}
+      <div className="bg-black text-white min-h-screen overflow-x-hidden">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[600] focus:px-4 focus:py-3 focus:rounded-xl focus:bg-white focus:text-black focus:font-mono focus:font-bold focus:text-xs focus:uppercase"
+        >
+          {t.common.skipToContent}
+        </a>
         <Header />
-        <Hero />
-        <About />
-        <Gallery2025 />
-        <Schedule onSelectSession={setActiveSession} />
-        <Speakers />
-        <PastLeaders />
-        <Venue />
-        <Sponsors />
-        <CtaBanner />
+        <main id="conteudo" tabIndex={-1} className="outline-none">
+          <Page key={path} />
+        </main>
         <Footer />
-        <SessionModal session={activeSession} onClose={() => setActiveSession(null)} />
       </div>
     </SmoothScroll>
+  );
+}
+
+export function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
     </LanguageProvider>
   );
 }

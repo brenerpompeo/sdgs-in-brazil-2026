@@ -1,10 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { useI18n } from '../i18n/LanguageProvider';
 import { PT_ART, resolveArt } from '../i18n/art';
+import { useNextEdition } from '../hooks/useNextEdition';
+import { LAST_EDITION } from '../data/editions';
+import { Link } from '../router';
+import { Countdown } from './Countdown';
+import { BTN_PRIMARY, BTN_SECONDARY, InterestLink } from './ui/CtaLinks';
 
+/**
+ * Fotos da EDIÇÃO 2025 (as únicas oficiais no repositório). Ficam só como
+ * fundo escurecido e com crédito visível — nunca como registro de 2026.
+ */
 const BACKGROUNDS = [
   './assets/sdgs_2025/sdgs_2025_2.jpg',
   './assets/sdgs_2025/sdgs_2025_3.jpg',
@@ -12,166 +21,98 @@ const BACKGROUNDS = [
   './assets/sdgs_2025/sdgs_2025_7.jpg',
 ];
 
-const CountdownBox = ({ value, label }: { value: number; label: string }) => (
-  <motion.div 
-    whileHover={{ scale: 1.05, y: -2 }}
-    className="flex flex-col items-center px-4 sm:px-6 py-3.5 sm:py-4 bg-white/[0.04] backdrop-blur-xl border border-white/15 rounded-2xl min-w-[76px] sm:min-w-[104px] shadow-2xl"
-  >
-    <span className="text-3xl sm:text-5xl font-extrabold font-mono tracking-tight text-white leading-none">
-      {String(value).padStart(2, '0')}
-    </span>
-    <span className="text-[10px] sm:text-xs font-bold text-white/60 tracking-widest uppercase mt-2.5 font-mono">
-      {label}
-    </span>
-  </motion.div>
-);
+const SLIDE_INTERVAL_MS = 6000;
 
 export const Hero: React.FC = () => {
   const { t } = useI18n();
-  const target = new Date('2026-09-18T10:00:00-04:00').getTime();
-  const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const next = useNextEdition();
+  const reduceMotion = useReducedMotion();
   const [bgIndex, setBgIndex] = useState(0);
+  const scope = React.useRef<HTMLElement>(null);
 
-  // Entrance animation
-  useGSAP(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('.hero-logo', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 })
-      .fromTo('.hero-date', { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8 }, '-=0.5')
-      .fromTo('.hero-countdown', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, '-=0.5')
-      .fromTo('.hero-ctas', { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, '-=0.4');
-  }, []);
+  useGSAP(
+    () => {
+      if (reduceMotion) return;
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.fromTo('.hero-logo', { y: 35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 })
+        .fromTo('.hero-copy', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, '-=0.5')
+        .fromTo('.hero-ctas', { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, '-=0.4');
+    },
+    { scope, dependencies: [reduceMotion] },
+  );
 
-  // Preload background images
   useEffect(() => {
-    BACKGROUNDS.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, []);
-
-  // Background slideshow timer
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setBgIndex((prev) => (prev + 1) % BACKGROUNDS.length);
-    }, 6000);
+    if (reduceMotion) return;
+    const timer = setInterval(() => setBgIndex((prev) => (prev + 1) % BACKGROUNDS.length), SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, []);
-
-  // Countdown timer
-  useEffect(() => {
-    const tick = () => {
-      const diff = target - Date.now();
-      if (diff > 0) {
-        setCountdown({
-          days: Math.floor(diff / 86400000),
-          hours: Math.floor((diff % 86400000) / 3600000),
-          minutes: Math.floor((diff % 3600000) / 60000),
-          seconds: Math.floor((diff % 60000) / 1000),
-        });
-      }
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
+  }, [reduceMotion]);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-black text-white">
-      {/* Background Slideshow Containers */}
+    <section
+      ref={scope}
+      aria-labelledby="hero-title"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-black text-white"
+    >
       {BACKGROUNDS.map((bg, idx) => (
         <div
           key={bg}
+          aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center pointer-events-none transition-opacity duration-[1200ms] ease-in-out"
-          style={{
-            backgroundImage: `url('${bg}')`,
-            opacity: bgIndex === idx ? 1 : 0,
-            zIndex: bgIndex === idx ? 1 : 0,
-          }}
+          style={{ backgroundImage: `url('${bg}')`, opacity: bgIndex === idx ? 1 : 0, zIndex: bgIndex === idx ? 1 : 0 }}
         />
       ))}
-
-      {/* Multi-layered Dimmer Overlay for Perfect Legibility */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black pointer-events-none z-[2]" />
 
-      {/* Hero Content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-28 sm:pt-32 pb-12 sm:pb-16 max-w-5xl mx-auto w-full">
-        
-        {/* Main Brand Logo */}
-        <div className="hero-logo mb-6 sm:mb-8">
+        <h1 id="hero-title" className="hero-logo mb-6 sm:mb-8">
           <img
             src="./assets/logo.png"
-            alt="SDGs in Brazil 2026 Logo"
-            className="h-[120px] sm:h-[180px] md:h-[220px] w-auto object-contain drop-shadow-2xl mx-auto"
+            alt="SDGs in Brazil"
+            width={1314}
+            height={1263}
+            className="h-[120px] sm:h-[180px] md:h-[200px] w-auto object-contain drop-shadow-2xl mx-auto"
             loading="eager"
           />
+        </h1>
+
+        <div className="hero-copy flex flex-col items-center">
+          <p className="text-lg sm:text-2xl text-white font-light leading-snug max-w-2xl mb-6 text-balance">
+            {t.hero.valueProp}
+          </p>
+
+          {/* Selo da fase: lido de NEXT_EDITION, nunca escrito à mão */}
+          <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 mb-8 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-xl font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-white/85">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00A3E0]" aria-hidden="true" />
+            {next.badge}
+          </p>
+
+          {next.showCountdown && next.startsAt && <Countdown startsAt={next.startsAt} />}
         </div>
 
-
-        {/* Countdown */}
-        <div className="hero-countdown mb-10 sm:mb-12 w-full">
-          <p className="text-[11px] sm:text-xs font-bold text-white/60 tracking-[0.3em] uppercase mb-4 font-mono">
-            {t.hero.countdownLabel}
-          </p>
-          <div className="flex gap-3 sm:gap-4 justify-center flex-wrap">
-            <CountdownBox value={countdown.days} label={t.hero.days} />
-            <CountdownBox value={countdown.hours} label={t.hero.hours} />
-            <CountdownBox value={countdown.minutes} label={t.hero.minutes} />
-            <CountdownBox value={countdown.seconds} label={t.hero.seconds} />
+        <div className="hero-ctas flex flex-col items-center gap-3 w-full max-w-xl mx-auto">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch w-full">
+            <InterestLink className={`w-full sm:w-auto ${BTN_PRIMARY}`} />
+            <Link to={LAST_EDITION.path} className={`w-full sm:w-auto ${BTN_SECONDARY}`}>
+              {t.hero.relive(LAST_EDITION.year)}
+            </Link>
           </div>
-        </div>
-
-        {/* High-Contrast CTAs */}
-        <div className="hero-ctas flex flex-col items-center gap-3 w-full max-w-lg mx-auto font-mono">
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full">
-            <motion.a
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              href="https://sdgs2026.cadastro9.com.br"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto min-h-[52px] px-8 py-4 bg-white text-black font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl shadow-2xl hover:bg-gray-100 flex items-center justify-center transition-colors text-center"
-            >
-              {t.common.interestLong}
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              href="#programacao"
-              className="w-full sm:w-auto min-h-[52px] px-8 py-4 bg-white/10 text-white font-bold text-xs sm:text-sm tracking-wider uppercase rounded-xl border border-white/20 hover:border-white/40 hover:bg-white/15 text-center flex items-center justify-center transition-colors shadow-lg"
-            >
-              {t.common.viewSchedule}
-            </motion.a>
-          </div>
-
-          <p className="text-[10px] sm:text-[11px] text-slate-300/80 font-sans font-light leading-snug text-center mt-2 max-w-md">
-            {t.hero.disclaimer}
-          </p>
+          {!next.isExternalForm && (
+            <p className="text-[11px] text-slate-300/80 font-light leading-snug max-w-md mt-1">{t.phase.mailtoHint}</p>
+          )}
         </div>
       </div>
 
-      {/* Location / Date Bar — above sponsors */}
-      <div className="relative z-10 w-full border-t border-white/10 bg-black/60 backdrop-blur-sm py-4 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto flex items-center justify-center">
-          <div className="w-full max-w-[480px] sm:max-w-[560px]">
-            <img
-              src={resolveArt(t.common.dateImage, PT_ART.dateImage)}
-              alt={t.hero.dateAlt}
-              className="w-full h-auto object-contain filter drop-shadow-xl"
-              loading="eager"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Corporate Sponsors Bar */}
-      <div className="relative z-10 w-full border-t border-white/15 bg-black py-6 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto flex items-center justify-center">
-          {/* Lockup alongado (~10.7:1): precisa de mais largura que a arte
-              anterior (~7.5:1) para as marcas manterem altura legivel. */}
+      {/* Lockup de marcas: é o da edição 2026, e diz isso */}
+      <div className="relative z-10 w-full border-t border-white/15 bg-black pt-4 pb-6 px-4 sm:px-6">
+        <div className="max-w-5xl mx-auto flex flex-col items-center gap-3">
+          <p className="w-full flex flex-col sm:flex-row sm:justify-between items-center gap-1 text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.25em] uppercase text-white/60">
+            <span>{t.hero.brandsLabel(LAST_EDITION.year)}</span>
+            <span className="text-white/50">{t.hero.photoCredit}</span>
+          </p>
           <div className="w-full max-w-[880px]">
-            <img 
-              src={resolveArt(t.common.brandsImage, PT_ART.brandsImage)} 
-              alt={t.common.brandsAlt} 
+            <img
+              src={resolveArt(t.common.brandsImage, PT_ART.brandsImage)}
+              alt={t.common.brandsAlt}
               className="w-full h-auto object-contain mix-blend-screen"
               loading="eager"
             />

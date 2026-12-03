@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '../i18n/LanguageProvider';
 import { SessionItem } from '../data/scheduleData';
@@ -10,12 +10,25 @@ interface Props {
 
 export const SessionModal: React.FC<Props> = ({ session, onClose }) => {
   const { t } = useI18n();
+
+  useEffect(() => {
+    if (!session) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [session, onClose]);
+
   if (!session) return null;
 
   return (
     <AnimatePresence>
       <div 
         onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label={session.title}
         className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 backdrop-blur-xl p-4 sm:p-6"
       >
         <motion.div
@@ -64,7 +77,7 @@ export const SessionModal: React.FC<Props> = ({ session, onClose }) => {
           {session.speakerNamesRaw && session.speakerNamesRaw.length > 0 && (
             <div className="mb-8 border-t border-white/10 pt-4">
               <h4 className="text-[10px] font-mono font-bold tracking-widest uppercase text-white/50 mb-3">
-                ORADORES PARTICIPANTES
+                {t.sessionModal.speakersLabel}
               </h4>
               <div className="flex flex-col gap-2 font-mono text-xs">
                 {session.speakerNamesRaw.map((sp, idx) => (
