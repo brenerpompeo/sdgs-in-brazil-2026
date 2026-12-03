@@ -298,7 +298,7 @@ export const enUS: Dictionary = {
     ],
     contactEyebrow: 'PARTNERSHIPS & COMMERCIAL SUPPORT',
     contactBody: 'Talk to our partnerships coordinator to receive sponsorship tiers and benefits for the next edition.',
-    contactCta: 'Talk to our partnerships team →',
+    contactCta: 'Talk to partnerships →',
     mailSubject: (year: number) => `Sponsorship inquiry – SDGs in Brazil ${year}`,
     notifyTitle: 'Want to attend the next edition?',
     notifyBody: 'Get the confirmation of date, venue and when expressions of interest open.',

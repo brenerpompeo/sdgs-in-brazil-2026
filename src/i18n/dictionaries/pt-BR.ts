@@ -298,7 +298,7 @@ export const ptBR = {
     ],
     contactEyebrow: 'PARCERIAS E APOIO COMERCIAL',
     contactBody: 'Fale com a coordenação de parcerias para receber as cotas de patrocínio e as contrapartidas da próxima edição.',
-    contactCta: 'Falar com a equipe de parcerias →',
+    contactCta: 'Falar com parcerias →',
     mailSubject: (year: number) => `Interesse em patrocínio – SDGs in Brazil ${year}`,
     notifyTitle: 'Quer participar da próxima edição?',
     notifyBody: 'Receba a confirmação de data, local e abertura das manifestações de interesse.',

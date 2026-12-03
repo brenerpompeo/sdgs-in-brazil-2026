@@ -5,7 +5,7 @@ import { useNextEdition } from '../hooks/useNextEdition';
 import { Link } from '../router';
 
 const ITEM =
-  'min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full border text-[11px] font-mono font-bold tracking-widest uppercase transition-colors duration-200';
+  'min-h-[44px] inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 rounded-full border text-[11px] font-mono font-bold tracking-widest uppercase transition-colors duration-200';
 
 /**
  * Faixa compacta de acesso ao acervo, usada dentro do bloco "última edição"
@@ -44,7 +44,7 @@ export const EditionArchiveStrip: React.FC = () => {
 
       <Link
         to="/edicoes"
-        className="min-h-[44px] inline-flex items-center justify-center px-5 rounded-xl bg-white text-black text-[11px] font-mono font-extrabold tracking-wider uppercase hover:bg-gray-100 transition-colors flex-shrink-0"
+        className="min-h-[44px] whitespace-nowrap inline-flex items-center justify-center px-5 rounded-xl bg-white text-black text-[11px] font-mono font-extrabold tracking-wider uppercase hover:bg-gray-100 transition-colors flex-shrink-0"
       >
         {t.lastEdition.archiveAll} →
       </Link>

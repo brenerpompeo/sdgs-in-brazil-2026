@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => (window as any).sendAdoptCommand?.('open')}
-                className="min-h-[32px] hover:underline text-[#00A3E0] hover:text-white font-bold uppercase tracking-widest text-[9px] transition-colors"
+                className="min-h-10 hover:underline text-[#00A3E0] hover:text-white font-bold uppercase tracking-widest text-[9px] transition-colors"
               >
                 {t.footer.cookiePreferences}
               </button>
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[32px] inline-flex items-center hover:underline text-[#00A3E0] hover:text-white font-bold transition-colors"
+                    className="min-h-10 inline-flex items-center hover:underline text-[#00A3E0] hover:text-white font-bold transition-colors"
                   >
                     {t.legal[link.key]}
                   </a>

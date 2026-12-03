@@ -20,7 +20,7 @@ export const InterestNotice: React.FC<{ className?: string }> = ({ className = '
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[32px] inline-flex items-center text-[#00A3E0] hover:text-white hover:underline transition-colors"
+              className="min-h-10 inline-flex items-center text-[#00A3E0] hover:text-white hover:underline transition-colors"
             >
               {t.legal[link.key]}
             </a>

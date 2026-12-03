@@ -9,6 +9,7 @@ import { LAST_EDITION } from '../data/editions';
 import { Link } from '../router';
 import { Countdown } from './Countdown';
 import { BTN_PRIMARY, BTN_SECONDARY, InterestLink } from './ui/CtaLinks';
+import { SegmentedLabel } from './ui/SegmentedLabel';
 
 /**
  * Fotos da EDIÇÃO 2025 (as únicas oficiais no repositório). Ficam só como
@@ -81,9 +82,9 @@ export const Hero: React.FC = () => {
           </p>
 
           {/* Selo da fase: lido de NEXT_EDITION, nunca escrito à mão */}
-          <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 mb-8 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-xl font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-white/85">
+          <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-2 mb-8 rounded-2xl sm:rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-xl font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-white/85">
             <span className="w-1.5 h-1.5 rounded-full bg-[#00A3E0]" aria-hidden="true" />
-            {next.badge}
+            <SegmentedLabel text={next.badge} />
           </p>
 
           {next.showCountdown && next.startsAt && <Countdown startsAt={next.startsAt} />}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useI18n } from '../i18n/LanguageProvider';
 import { Link } from '../router';
+import { SegmentedLabel } from './ui/SegmentedLabel';
 
 export interface Crumb {
   label: string;
@@ -53,9 +54,9 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ crumbs, status, title, a
           </ol>
         </nav>
 
-        <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 mb-6 rounded-full border border-white/15 bg-white/[0.04] font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-white/85">
+        <p className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 mb-6 rounded-2xl sm:rounded-full border border-white/15 bg-white/[0.04] font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-white/85">
           <span className="w-1.5 h-1.5 rounded-full bg-[#00FF41]" aria-hidden="true" />
-          {status}
+          <SegmentedLabel text={status} />
         </p>
 
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05] mb-5 max-w-5xl">
@@ -74,7 +75,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ crumbs, status, title, a
                 <li key={jump.href}>
                   <Link
                     to={jump.href}
-                    className="min-h-[44px] inline-flex items-center px-4 rounded-full border border-white/15 text-[11px] font-mono font-bold tracking-widest uppercase text-white/85 hover:bg-white hover:text-black hover:border-white transition-colors"
+                    className="min-h-[44px] whitespace-nowrap inline-flex items-center px-4 rounded-full border border-white/15 text-[11px] font-mono font-bold tracking-widest uppercase text-white/85 hover:bg-white hover:text-black hover:border-white transition-colors"
                   >
                     {jump.label}
                   </Link>

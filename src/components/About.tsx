@@ -198,11 +198,11 @@ export const About: React.FC = () => {
 
             {/* Content Overlay */}
             <div className="relative z-10 p-8 sm:p-10 flex flex-col justify-between h-full">
-              <div className="flex justify-between items-center">
-                <span className="text-[10px] font-mono font-bold tracking-widest uppercase px-3.5 py-1.5 bg-black/70 backdrop-blur-xl text-[#00A3E0] rounded-full border border-white/10">
+              <div className="flex flex-wrap justify-between items-center gap-2">
+                <span className="whitespace-nowrap text-[10px] font-mono font-bold tracking-widest uppercase px-3.5 py-1.5 bg-black/70 backdrop-blur-xl text-[#00A3E0] rounded-full border border-white/10">
                   {t.about.photos[photoIndex].tag}
                 </span>
-                <span className="text-xs font-mono text-slate-300 font-bold bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+                <span className="whitespace-nowrap text-xs font-mono text-slate-300 font-bold bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
                   {t.about.officialRecord}
                 </span>
               </div>
@@ -272,12 +272,12 @@ export const About: React.FC = () => {
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
                     {/* Header Row */}
-                    <div className="flex justify-between items-center mb-6">
-                      <span className="text-[10px] font-mono font-bold tracking-widest text-white uppercase px-3.5 py-1.5 bg-white/10 rounded-full border border-white/15 backdrop-blur-md">
+                    <div className="flex flex-wrap justify-between items-center gap-2 mb-6">
+                      <span className="whitespace-nowrap text-[10px] font-mono font-bold tracking-widest text-white uppercase px-3.5 py-1.5 bg-white/10 rounded-full border border-white/15 backdrop-blur-md">
                         {t.about.forces[i].num}
                       </span>
                       <span 
-                        className="text-xs font-mono font-bold tracking-wider uppercase transition-transform duration-300 group-hover:translate-x-1"
+                        className="whitespace-nowrap text-xs font-mono font-bold tracking-wider uppercase transition-transform duration-300 group-hover:translate-x-1"
                         style={{ color: style.accentColor }}
                       >
                         {t.about.forces[i].tag}

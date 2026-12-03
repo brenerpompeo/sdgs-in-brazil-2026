@@ -55,7 +55,7 @@ export const PartnerSection: React.FC = () => {
             <div>
               <a
                 href={next.partnerHref}
-                className="w-full min-h-[52px] px-6 py-3.5 bg-white text-black hover:bg-gray-100 font-extrabold text-xs tracking-wider uppercase rounded-xl shadow-lg flex items-center justify-center text-center transition-colors font-mono mb-3"
+                className="w-full min-h-[52px] whitespace-nowrap px-4 sm:px-6 py-3.5 bg-white text-black hover:bg-gray-100 font-extrabold text-xs tracking-wider uppercase rounded-xl shadow-lg flex items-center justify-center text-center transition-colors font-mono mb-3"
               >
                 {copy.contactCta}
               </a>

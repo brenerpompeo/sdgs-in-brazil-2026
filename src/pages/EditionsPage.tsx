@@ -38,7 +38,7 @@ const PastEditionCard: React.FC<{ edition: PastEdition }> = ({ edition }) => {
       )}
       <Link
         to={edition.path}
-        className="mt-auto min-h-[48px] inline-flex items-center justify-center px-6 rounded-xl bg-white text-black text-xs font-mono font-extrabold tracking-wider uppercase hover:bg-gray-100 transition-colors"
+        className="mt-auto min-h-[48px] whitespace-nowrap inline-flex items-center justify-center px-5 rounded-xl bg-white text-black text-xs font-mono font-extrabold tracking-wider uppercase hover:bg-gray-100 transition-colors"
       >
         {t.editionsPage.viewEdition(edition.year)}
       </Link>
@@ -61,7 +61,7 @@ export const EditionsPage: React.FC = () => {
       />
 
       <section aria-label={t.editionsPage.title} className="pb-14 sm:pb-20 bg-black text-white">
-        <ol className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ol className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <li>
             <Reveal className="h-full">
               <article className={`${CARD} border-dashed border-white/25`}>
@@ -71,7 +71,7 @@ export const EditionsPage: React.FC = () => {
                   <div><dt className="sr-only">{t.lastEdition.facts.date}</dt><dd>{next.dateLabel}</dd></div>
                   <div><dt className="sr-only">{t.lastEdition.facts.venue}</dt><dd>{next.venueLabel}</dd></div>
                 </dl>
-                <InterestLink className="mt-auto min-h-[48px] inline-flex items-center justify-center px-6 rounded-xl border border-white/25 text-white text-xs font-mono font-extrabold tracking-wider uppercase hover:bg-white hover:text-black transition-colors text-center" />
+                <InterestLink className="mt-auto min-h-[48px] whitespace-nowrap inline-flex items-center justify-center px-5 rounded-xl border border-white/25 text-white text-xs font-mono font-extrabold tracking-wider uppercase hover:bg-white hover:text-black transition-colors text-center" />
               </article>
             </Reveal>
           </li>
