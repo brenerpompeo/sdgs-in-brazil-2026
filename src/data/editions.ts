@@ -145,7 +145,10 @@ export const EDITION_2026: PastEdition = {
   hasSchedule: false,
   hasSpeakers: true,
   hasGallery: false,
-  memoryVideo: null, // TODO(comunicação): ID do vídeo memória da edição 2026.
+  memoryVideo: {
+    youtubeId: 'fRp3MMGtVvo',
+    title: { 'pt-BR': 'Vídeo memória · SDGs in Brazil 2026', 'en-US': 'Highlights video · SDGs in Brazil 2026' },
+  },
   coverImage: null,
 };
 
