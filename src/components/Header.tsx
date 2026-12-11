@@ -1,147 +1,168 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useI18n } from '../i18n/LanguageProvider';
+import { useNextEdition } from '../hooks/useNextEdition';
+import { SOCIAL_LINKS } from '../data/social';
+import { Link, usePath } from '../router';
 import { LanguageToggle } from './LanguageToggle';
+import { InterestLink } from './ui/CtaLinks';
+
+interface NavItem {
+  label: string;
+  to: string;
+  current?: boolean;
+}
+
+const CTA_CLASS =
+  'min-h-[44px] px-5 py-2.5 bg-white text-black hover:bg-gray-100 font-extrabold text-[11px] tracking-wider uppercase rounded-xl shadow-md transition-colors duration-200 flex items-center justify-center font-mono text-center';
+
+/**
+ * Menu na MESMA ordem das seções da home (estrutura canônica — ver
+ * docs/RUNBOOK-EDICOES.md). Os links usam "/#âncora", então funcionam a
+ * partir de qualquer rota.
+ */
+function useNavItems(): NavItem[] {
+  const { t } = useI18n();
+  const path = usePath();
+  const onEdition2026 = path === '/2026';
+
+  return [
+    { label: t.nav.about, to: '/#o-forum' },
+    { label: t.nav.edition2026, to: onEdition2026 ? '/2026' : '/#edicao-2026', current: onEdition2026 },
+    { label: t.nav.context, to: '/#contexto' },
+    { label: t.nav.pacto, to: '/#pacto-global' },
+    { label: t.nav.gallery, to: '/#galeria-2025' },
+    ...(SOCIAL_LINKS.length > 0 ? [{ label: t.nav.social, to: '/#redes' }] : []),
+    { label: t.nav.faq, to: '/#faq' },
+    { label: t.nav.partner, to: '/#seja-parceiro' },
+  ];
+}
 
 export const Header: React.FC = () => {
+  const { t } = useI18n();
+  const next = useNextEdition();
+  const path = usePath();
+  const items = useNavItems();
+  const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { t } = useI18n();
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 32);
-    window.addEventListener('scroll', fn, { passive: true });
-    return () => window.removeEventListener('scroll', fn);
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const nav = [t.header.nav.about, t.header.nav.schedule, t.header.nav.speakers, t.header.nav.venue];
-  const anchors = ['#sobre', '#programacao', '#palestrantes', '#local'];
+  // Fecha o menu ao trocar de rota e com Esc.
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
-    e.preventDefault();
-    setOpen(false);
-    const el = document.querySelector(target);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const solid = scrolled || open;
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-black/90 backdrop-blur-xl border-b border-white/10 py-3 shadow-2xl' 
-          : 'bg-transparent py-5'
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,border-color] duration-300 ${
+        solid ? 'bg-black/90 backdrop-blur-xl border-b border-white/10 py-3 shadow-2xl' : 'bg-transparent border-b border-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo and Text */}
-        <a 
-          href="#" 
-          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className="flex items-center gap-3 group min-h-[44px]"
-        >
-          <img 
-            src="./assets/logo.png" 
-            alt="SDGs in Brazil Logo" 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <Link to="/" className="flex items-center gap-3 group min-h-[44px] flex-shrink-0" aria-label={`SDGs in Brazil — ${t.nav.home}`}>
+          <img
+            src="./assets/logo.png"
+            alt=""
+            width={40}
+            height={38}
             className="h-8 sm:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
             loading="eager"
           />
-          <div className="flex flex-col">
-            <span className="text-[10px] sm:text-xs font-extrabold text-white tracking-widest uppercase font-mono">
-              SDGs in Brazil
-            </span>
+          <span className="flex flex-col">
+            <span className="text-[10px] sm:text-xs font-extrabold text-white tracking-widest uppercase font-mono">SDGs in Brazil</span>
             <span className="text-[8px] sm:text-[9px] font-mono font-bold text-white/60 tracking-wider uppercase">
-              {t.header.brandDate}
+              {t.phase.nextEdition} · {next.year}
             </span>
-          </div>
-        </a>
+          </span>
+        </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {nav.map((item, i) => (
-            <a 
-              key={item} 
-              href={anchors[i]} 
-              onClick={(e) => handleNavClick(e, anchors[i])}
-              className="text-xs font-mono font-bold text-white/80 hover:text-white tracking-widest uppercase transition-colors duration-150 py-2"
-            >
-              {item}
-            </a>
-          ))}
+        <nav aria-label={t.nav.mainLabel} className="hidden xl:block">
+          <ul className="flex items-center gap-6">
+            {items.map((item) => (
+              <li key={item.label}>
+                <Link
+                  to={item.to}
+                  aria-current={item.current ? 'page' : undefined}
+                  className={`min-h-[44px] inline-flex items-center text-[11px] font-mono font-bold tracking-widest uppercase transition-colors duration-150 border-b-2 ${
+                    item.current ? 'text-white border-[#00A3E0]' : 'text-white/80 hover:text-white border-transparent'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        {/* Desktop language toggle + CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
           <LanguageToggle />
-          <motion.a
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            href="https://sdgs2026.cadastro9.com.br"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[44px] px-6 py-2.5 bg-white text-black hover:bg-gray-100 font-extrabold text-xs tracking-wider uppercase rounded-xl shadow-md transition-colors duration-200 flex items-center justify-center font-mono"
-          >
-            {t.common.interest}
-          </motion.a>
+          <InterestLink className={CTA_CLASS} />
         </div>
 
-        {/* Mobile: toggle fica fora do drawer para trocar idioma sem abrir o menu */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Abaixo de xl: idioma fora do drawer, para trocar sem abrir o menu */}
+        <div className="flex xl:hidden items-center gap-2">
           <LanguageToggle />
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setOpen(!open)}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white/80 hover:text-white transition-colors duration-150 p-2"
-            aria-label={t.header.menuLabel}
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white/80 hover:text-white transition-colors duration-150 p-2 rounded-lg"
+            aria-label={open ? t.nav.menuClose : t.nav.menuOpen}
             aria-expanded={open}
+            aria-controls="menu-mobile"
           >
-            {open ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              {open ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              ) : (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </motion.button>
+              )}
+            </svg>
+          </button>
         </div>
       </div>
 
-      {/* Mobile nav drawer */}
       <AnimatePresence>
         {open && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }}
+          <motion.nav
+            id="menu-mobile"
+            aria-label={t.nav.mainLabel}
+            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden overflow-hidden bg-black/95 backdrop-blur-2xl border-b border-white/10 px-6 py-6 shadow-2xl"
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeInOut' }}
+            className="xl:hidden overflow-hidden bg-black/95 backdrop-blur-2xl border-b border-white/10 shadow-2xl"
           >
-            <div className="flex flex-col gap-2">
-              {nav.map((item, i) => (
-                <a 
-                  key={item} 
-                  href={anchors[i]} 
-                  onClick={(e) => handleNavClick(e, anchors[i])}
-                  className="min-h-[44px] flex items-center text-xs font-mono font-bold text-white/90 hover:text-white tracking-widest uppercase py-2 border-b border-white/10"
-                >
-                  {item}
-                </a>
+            <ul className="flex flex-col px-6 pt-4 pb-6 max-h-[calc(100vh-80px)] overflow-y-auto">
+              {[...items, { label: t.nav.editions, to: '/edicoes', current: path === '/edicoes' }].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    aria-current={item.current ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                    className="min-h-[48px] flex items-center text-xs font-mono font-bold text-white/90 hover:text-white tracking-widest uppercase border-b border-white/10"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
               ))}
-              <motion.a 
-                whileTap={{ scale: 0.97 }}
-                href="https://sdgs2026.cadastro9.com.br"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="mt-4 w-full min-h-[48px] py-3.5 bg-white text-black hover:bg-gray-100 font-extrabold text-xs tracking-wider uppercase rounded-xl transition-colors duration-150 flex items-center justify-center font-mono text-center"
-              >
-                {t.common.interest}
-              </motion.a>
-            </div>
-          </motion.div>
+              <li className="mt-5">
+                <InterestLink className={`w-full ${CTA_CLASS} min-h-[48px]`} onClick={() => setOpen(false)} />
+              </li>
+            </ul>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

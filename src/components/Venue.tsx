@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { useI18n } from '../i18n/LanguageProvider';
+import { SegmentedLabel } from './ui/SegmentedLabel';
 
 /** Só os ícones; títulos e detalhes vêm do dicionário. */
 const VENUE_ICONS = [
@@ -92,8 +93,8 @@ export const Venue: React.FC = () => {
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.428458784157!2d-73.97029582342551!3d40.74945397138767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25902092f6b89%3A0x63339ed3015a1d7c!2sUnited%20Nations%20Headquarters!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
               className="w-full h-full min-h-[380px] sm:min-h-[460px] object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
             />
-            <div className="absolute bottom-4 left-4 z-10 px-4 py-2 bg-black/80 backdrop-blur-md rounded-full border border-white/10 text-[10px] font-mono text-white/80">
-              {t.venue.mapCaption}
+            <div className="absolute bottom-4 left-4 right-4 sm:right-auto z-10 flex flex-wrap gap-x-1.5 px-4 py-2 bg-black/80 backdrop-blur-md rounded-2xl sm:rounded-full border border-white/10 text-[10px] font-mono text-white/80">
+              <SegmentedLabel text={t.venue.mapCaption} />
             </div>
           </div>
 
@@ -104,12 +105,12 @@ export const Venue: React.FC = () => {
                 key={i} 
                 whileHover={{ x: 4, backgroundColor: 'rgba(255, 255, 255, 0.03)' }}
                 transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                className="p-6 bg-white/[0.02] border border-white/10 rounded-2xl flex items-start gap-4 shadow-xl"
+                className="p-5 sm:p-6 bg-white/[0.02] border border-white/10 rounded-2xl flex items-start gap-4 shadow-xl"
               >
                 <div className="p-3 bg-white/10 rounded-xl flex-shrink-0 border border-white/10">
                   {d.icon}
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h3 className="text-xs font-extrabold text-white tracking-widest uppercase mb-1 font-mono">
                     {t.venue.details[i].title}
                   </h3>

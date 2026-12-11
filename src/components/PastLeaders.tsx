@@ -111,7 +111,7 @@ export const PastLeaders: React.FC = () => {
   };
 
   return (
-    <section id="liderancas-anteriores" className="py-14 sm:py-20 bg-black text-white relative overflow-hidden">
+    <section id="liderancas-anteriores" aria-labelledby="liderancas-anteriores-title" className="py-14 sm:py-20 bg-black text-white relative overflow-hidden">
       {/* Soft Ambient Background Lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#0D6886]/10 blur-[200px] pointer-events-none" />
 
@@ -120,7 +120,7 @@ export const PastLeaders: React.FC = () => {
         <span className="text-[11px] font-bold text-[#00A3E0] tracking-[0.3em] uppercase block mb-3 font-mono">
           {t.pastLeaders.eyebrow}
         </span>
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
+        <h2 id="liderancas-anteriores-title" className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight mb-4">
           {t.pastLeaders.title}<br />
           <span className="text-white/80 font-light">{t.pastLeaders.titleAccent}</span>
         </h2>

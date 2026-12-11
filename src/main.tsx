@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
+import { bootstrapLocation } from './router';
 import './index.css';
 
 import { gsap } from "gsap";
@@ -20,6 +21,10 @@ gsap.registerPlugin(
   Observer,
   Draggable
 );
+
+// Corrige a URL (barra final, rota desconhecida, âncoras antigas) antes do
+// primeiro render, para que caminhos relativos de imagem resolvam na raiz.
+bootstrapLocation();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
