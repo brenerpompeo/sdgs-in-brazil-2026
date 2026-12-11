@@ -166,6 +166,8 @@ export const enUS: Dictionary = {
       photos: 'official photos',
     },
     videoTitle: 'Highlights video',
+    videoPending: 'Highlights video in production',
+    videoPendingText: 'The best moments of the event will be published here.',
     speakersTitle: (year: number) => `${year} edition speakers`,
     viewEdition: (year: number) => `See the full ${year} edition`,
     viewSchedule: 'See the full program',

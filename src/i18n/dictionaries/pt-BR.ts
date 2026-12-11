@@ -166,6 +166,8 @@ export const ptBR = {
       photos: 'fotos oficiais',
     },
     videoTitle: 'Vídeo memória',
+    videoPending: 'Vídeo memória em produção',
+    videoPendingText: 'Os melhores momentos do encontro serão publicados aqui.',
     speakersTitle: (year: number) => `Palestrantes da edição ${year}`,
     viewEdition: (year: number) => `Ver a edição ${year} completa`,
     viewSchedule: 'Ver programação completa',

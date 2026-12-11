@@ -3,6 +3,7 @@ import { useI18n } from '../i18n/LanguageProvider';
 import { EDITION_2026 } from '../data/editions';
 import { PageHeader } from '../components/PageHeader';
 import { EditionNumbers } from '../components/EditionNumbers';
+import { MemoryVideo } from '../components/MemoryVideo';
 import { About } from '../components/About';
 import { Speakers } from '../components/Speakers';
 import { Venue } from '../components/Venue';
@@ -38,6 +39,10 @@ export const Edition2026Page: React.FC = () => {
           <EditionNumbers numbers={edition.numbers} />
         </div>
       </PageHeader>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <MemoryVideo video={edition.memoryVideo} />
+      </section>
 
       <About />
       <Speakers />

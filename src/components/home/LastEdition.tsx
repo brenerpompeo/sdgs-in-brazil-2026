@@ -5,6 +5,7 @@ import { LAST_EDITION } from '../../data/editions';
 import { SPEAKERS_DATA } from '../../data/speakersData';
 import { Link } from '../../router';
 import { EditionNumbers } from '../EditionNumbers';
+import { MemoryVideo } from '../MemoryVideo';
 import { EditionArchiveStrip } from '../EditionArchiveStrip';
 import { Reveal } from '../ui/Reveal';
 import { BTN_PRIMARY, BTN_SECONDARY } from '../ui/CtaLinks';
@@ -17,31 +18,6 @@ function initialsOf(name: string): string {
     .map((part) => part[0])
     .join('');
 }
-
-/** Vídeo memória: só monta quando o config tem o ID (null → nada). */
-const MemoryVideo: React.FC = () => {
-  const { t, pick } = useI18n();
-  const video = LAST_EDITION.memoryVideo;
-  if (!video) return null;
-
-  return (
-    <figure className="mb-12">
-      <figcaption className="text-[10px] font-mono font-bold tracking-[0.25em] uppercase text-white/60 mb-3">
-        {t.lastEdition.videoTitle}
-      </figcaption>
-      <div className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-black">
-        <iframe
-          className="absolute inset-0 w-full h-full"
-          src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
-          title={pick(video.title)}
-          loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      </div>
-    </figure>
-  );
-};
 
 /**
  * Bloco 2 da estrutura canônica: a última edição (tema, data, local,
@@ -91,7 +67,7 @@ export const LastEdition: React.FC = () => {
           <EditionNumbers numbers={edition.numbers} />
         </Reveal>
 
-        <MemoryVideo />
+        <MemoryVideo video={LAST_EDITION.memoryVideo} />
 
         {edition.hasSpeakers && (
           <Reveal className="mb-10">
