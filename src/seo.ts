@@ -3,14 +3,12 @@ import { useI18n } from './i18n/LanguageProvider';
 import { SITE_URL } from './data/editions';
 import type { RoutePath } from './router';
 
-type RouteKey = 'home' | 'editions' | 'e2026' | 'e2025';
-
-const ROUTE_KEYS: Record<RoutePath, RouteKey> = {
-  '/': 'home',
-  '/edicoes': 'editions',
-  '/2026': 'e2026',
-  '/2025': 'e2025',
-};
+/** Chave de meta por rota: home, edições ou eAAAA (ano da edição). */
+function routeKey(path: RoutePath): string {
+  if (path === '/') return 'home';
+  if (path === '/edicoes') return 'editions';
+  return `e${path.slice(1)}`;
+}
 
 function upsertMeta(attribute: 'name' | 'property', key: string, content: string): void {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
@@ -40,7 +38,8 @@ export function useRouteMeta(path: RoutePath): void {
   const { t, locale } = useI18n();
 
   useEffect(() => {
-    const meta = t.meta.routes[ROUTE_KEYS[path]];
+    const routes = t.meta.routes as Record<string, { title: string; description: string }>;
+    const meta = routes[routeKey(path)] ?? routes.home;
     const url = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 
     document.title = meta.title;

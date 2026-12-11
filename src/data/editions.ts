@@ -1,6 +1,4 @@
 import type { Localized } from '../i18n/types';
-import { SCHEDULE_DATA } from './scheduleData';
-import { SPEAKERS_DATA } from './speakersData';
 import { GALLERY_2025_PHOTOS } from './gallery2025';
 
 /**
@@ -85,13 +83,13 @@ export function hasUpcomingStart(edition: NextEdition, now: number = Date.now())
 
 export type EditionPath = '/2026' | '/2025';
 
-export interface EditionNumbers {
-  /** Sessões de conteúdo (exclui intervalos). */
-  sessions: number | null;
-  speakers: number | null;
-  /** Público presente. Só com número oficial — nunca a capacidade prevista. */
-  audience: number | null;
-  photos: number | null;
+/** Blocos de conteúdo da página de uma edição. Só aparecem os listados em `blocks`. */
+export type EditionBlock = 'about' | 'video' | 'speakers' | 'gallery' | 'leaders' | 'venue' | 'partners';
+
+/** Grande número da edição, com rótulo em PT e EN. */
+export interface EditionStat {
+  value: number;
+  label: Localized;
 }
 
 export interface PastEdition {
@@ -107,7 +105,10 @@ export interface PastEdition {
   context: Localized | null;
   /** Uma frase de resumo da edição, no passado. */
   summary: Localized | null;
-  numbers: EditionNumbers | null;
+  /** Grandes números da edição. null = bloco oculto. */
+  numbers: EditionStat[] | null;
+  /** Blocos de conteúdo exibidos na página da edição. */
+  blocks: EditionBlock[];
   hasSchedule: boolean;
   hasSpeakers: boolean;
   hasGallery: boolean;
@@ -115,9 +116,6 @@ export interface PastEdition {
   memoryVideo: { youtubeId: string; title: Localized } | null;
   coverImage: string | null;
 }
-
-/** Intervalos (almoço) não contam como sessão de conteúdo. */
-const CONTENT_SESSIONS = SCHEDULE_DATA.filter((session) => session.type !== 'Almoço');
 
 export const EDITION_2026: PastEdition = {
   year: 2026,
@@ -133,15 +131,13 @@ export const EDITION_2026: PastEdition = {
     'en-US':
       'During the week of the 81st General Assembly, business leaders, diplomats and experts gathered at UN Headquarters in New York to present evidence of sustainable transformation.',
   },
-  numbers: {
-    sessions: CONTENT_SESSIONS.length,
-    speakers: SPEAKERS_DATA.length,
-    // Público do relatório pós-evento 2026 ("Público de 249 pessoas"). Confirmar que
-    // é o público presente. O "300 lideranças" do material de patrocínio era a
-    // capacidade prevista, não o público.
-    audience: 249,
-    photos: null, // TODO(comunicação): fotos oficiais da edição 2026 ainda não estão no repositório.
-  },
+  blocks: ['about', 'video', 'speakers', 'venue', 'partners'],
+  // Relatório pós-evento 2026 (big numbers, slide 53).
+  numbers: [
+    { value: 249, label: { 'pt-BR': 'participantes', 'en-US': 'participants' } },
+    { value: 7, label: { 'pt-BR': 'keynotes', 'en-US': 'keynotes' } },
+    { value: 6, label: { 'pt-BR': 'painelistas', 'en-US': 'panelists' } },
+  ],
   hasSchedule: false,
   hasSpeakers: true,
   hasGallery: false,
@@ -165,12 +161,10 @@ export const EDITION_2025: PastEdition = {
     'pt-BR': 'Registros oficiais da edição 2025 do SDGs in Brazil na Sede das Nações Unidas, em Nova York.',
     'en-US': 'Official photographs from the 2025 edition of SDGs in Brazil at United Nations Headquarters in New York.',
   },
-  numbers: {
-    sessions: null,
-    speakers: null,
-    audience: null,
-    photos: GALLERY_2025_PHOTOS.length || null,
-  },
+  blocks: ['gallery', 'leaders'],
+  numbers: GALLERY_2025_PHOTOS.length
+    ? [{ value: GALLERY_2025_PHOTOS.length, label: { 'pt-BR': 'fotos oficiais', 'en-US': 'official photos' } }]
+    : null,
   hasSchedule: false,
   hasSpeakers: false,
   hasGallery: true,

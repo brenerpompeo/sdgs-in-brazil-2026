@@ -9,9 +9,11 @@ import React, { useSyncExternalStore } from 'react';
  * ser ligado, troque `scrollToTarget` por `lenis.scrollTo`.
  */
 
-export type RoutePath = '/' | '/edicoes' | '/2026' | '/2025';
+import { EDITIONS } from './data/editions';
 
-const KNOWN_ROUTES: readonly RoutePath[] = ['/', '/edicoes', '/2026', '/2025'];
+export type RoutePath = string;
+
+const KNOWN_ROUTES: readonly string[] = ['/', '/edicoes'];
 
 /**
  * Âncoras da antiga landing page (pré-evento 2026) que já circularam em
@@ -37,7 +39,8 @@ function normalizePathname(pathname: string): string {
 
 export function resolveRoute(pathname: string): RoutePath {
   const normalized = normalizePathname(pathname);
-  return (KNOWN_ROUTES as readonly string[]).includes(normalized) ? (normalized as RoutePath) : '/';
+  const isEdition = EDITIONS.some((edition) => edition.path === normalized);
+  return KNOWN_ROUTES.includes(normalized) || isEdition ? normalized : '/';
 }
 
 /**

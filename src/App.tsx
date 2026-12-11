@@ -5,18 +5,16 @@ import { Preloader } from './components/Preloader';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { LanguageProvider, useI18n } from './i18n/LanguageProvider';
-import { resolveRoute, scheduleScroll, usePath, type RoutePath } from './router';
+import { resolveRoute, scheduleScroll, usePath } from './router';
 import { useRouteMeta } from './seo';
 import { HomePage } from './pages/HomePage';
 import { EditionsPage } from './pages/EditionsPage';
-import { Edition2026Page } from './pages/Edition2026Page';
-import { Edition2025Page } from './pages/Edition2025Page';
+import { EditionPage } from './pages/EditionPage';
+import { EDITIONS } from './data/editions';
 
-const PAGES: Record<RoutePath, React.FC> = {
+const PAGES: Record<string, React.FC> = {
   '/': HomePage,
   '/edicoes': EditionsPage,
-  '/2026': Edition2026Page,
-  '/2025': Edition2025Page,
 };
 
 /**
@@ -34,7 +32,8 @@ function AppShell() {
   const { t } = useI18n();
   const path = usePath();
   const [showPreloader, setShowPreloader] = useState(shouldShowPreloader);
-  const Page = PAGES[path];
+  const StaticPage = PAGES[path] ?? HomePage;
+  const edition = EDITIONS.find((item) => item.path === path);
 
   useRouteMeta(path);
 
@@ -61,7 +60,7 @@ function AppShell() {
         </a>
         <Header />
         <main id="conteudo" tabIndex={-1} className="outline-none">
-          <Page key={path} />
+          {edition ? <EditionPage key={path} edition={edition} /> : <StaticPage key={path} />}
         </main>
         <Footer />
       </div>
