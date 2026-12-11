@@ -12,12 +12,12 @@ export const enUS: Dictionary = {
       editions: {
         title: 'Editions | SDGs in Brazil',
         description:
-          'The SDGs in Brazil archive: program, speakers and official records of each edition at UN Headquarters in New York.',
+          'The SDGs in Brazil archive: speakers, figures and official records of each edition at UN Headquarters in New York.',
       },
       e2026: {
         title: 'SDGs in Brazil 2026 | Toward 2030: Time to Prove It',
         description:
-          'Program, speakers and record of the 2026 edition of SDGs in Brazil, held on September 18, 2026 at UN Headquarters in New York during UNGA-81 week.',
+          'Speakers, figures and record of the 2026 edition of SDGs in Brazil, held on September 18, 2026 at UN Headquarters in New York during UNGA-81 week.',
       },
       e2025: {
         title: 'SDGs in Brazil 2025 | Official gallery',
@@ -261,8 +261,8 @@ export const enUS: Dictionary = {
         a: 'Access to the United Nations complex requires individual advance accreditation under UN security rules. Approved participants receive instructions from the organizers by email. Valid travel documents (passport and, where applicable, a visa) are each participant’s responsibility.',
       },
       past: {
-        q: 'Where can I see past programs?',
-        a: 'Each edition has its own page in the archive. The 2026 edition includes the program and speakers; the 2025 edition, the official photo gallery.',
+        q: 'Where can I see past speakers?',
+        a: 'Each edition has its own page in the archive. The 2026 edition includes speakers and figures; the 2025 edition, the official photo gallery.',
       },
       press: {
         q: 'I am a journalist. How do I cover the event?',
@@ -336,7 +336,7 @@ export const enUS: Dictionary = {
 
   editionsPage: {
     title: 'SDGs in Brazil editions',
-    subtitle: 'Program, speakers and records of every edition, in one place.',
+    subtitle: 'Speakers, figures and records of every edition, in one place.',
     statusRealized: 'Held',
     viewEdition: (year: number) => `See the ${year} edition →`,
     contents: {

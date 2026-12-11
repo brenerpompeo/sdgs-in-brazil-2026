@@ -131,11 +131,6 @@ export const LastEdition: React.FC = () => {
           <Link to={edition.path} className={BTN_PRIMARY}>
             {copy.viewEdition(edition.year)} →
           </Link>
-          {edition.hasSchedule && (
-            <Link to={`${edition.path}#programacao`} className={BTN_SECONDARY}>
-              {copy.viewSchedule}
-            </Link>
-          )}
         </div>
 
         <EditionArchiveStrip />

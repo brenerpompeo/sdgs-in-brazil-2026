@@ -142,7 +142,7 @@ export const EDITION_2026: PastEdition = {
     audience: 249,
     photos: null, // TODO(comunicação): fotos oficiais da edição 2026 ainda não estão no repositório.
   },
-  hasSchedule: true,
+  hasSchedule: false,
   hasSpeakers: true,
   hasGallery: false,
   memoryVideo: null, // TODO(comunicação): ID do vídeo memória da edição 2026.

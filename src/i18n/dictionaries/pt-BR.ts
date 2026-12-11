@@ -10,12 +10,12 @@ export const ptBR = {
       editions: {
         title: 'Edições | SDGs in Brazil',
         description:
-          'Acervo das edições do SDGs in Brazil: programação, palestrantes e registros oficiais de cada edição na Sede da ONU, em Nova York.',
+          'Acervo das edições do SDGs in Brazil: palestrantes, números e registros oficiais de cada edição na Sede da ONU, em Nova York.',
       },
       e2026: {
         title: 'SDGs in Brazil 2026 | Rumo a 2030: O Tempo da Prova',
         description:
-          'Programação, palestrantes e registro da edição 2026 do SDGs in Brazil, realizada em 18 de setembro de 2026 na Sede da ONU, em Nova York, na semana da AGNU-81.',
+          'Palestrantes, números e registro da edição 2026 do SDGs in Brazil, realizada em 18 de setembro de 2026 na Sede da ONU, em Nova York, na semana da AGNU-81.',
       },
       e2025: {
         title: 'SDGs in Brazil 2025 | Galeria oficial',
@@ -261,8 +261,8 @@ export const ptBR = {
         a: 'O acesso ao complexo das Nações Unidas exige credenciamento prévio e individual, conforme as regras de segurança da ONU. Quem tem a participação aprovada recebe as orientações da organização por e-mail. Documento de viagem válido (passaporte e, quando aplicável, visto) é responsabilidade de cada participante.',
       },
       past: {
-        q: 'Onde vejo a programação das edições passadas?',
-        a: 'Cada edição tem sua página no acervo. A edição 2026 reúne programação e palestrantes; a edição 2025, a galeria de fotos oficial.',
+        q: 'Onde vejo os palestrantes das edições passadas?',
+        a: 'Cada edição tem sua página no acervo. A edição 2026 reúne palestrantes e números; a edição 2025, a galeria de fotos oficial.',
       },
       press: {
         q: 'Sou da imprensa. Como faço a cobertura?',
@@ -336,7 +336,7 @@ export const ptBR = {
 
   editionsPage: {
     title: 'Edições do SDGs in Brazil',
-    subtitle: 'Programação, palestrantes e registros de cada edição, reunidos em um só lugar.',
+    subtitle: 'Palestrantes, números e registros de cada edição, reunidos em um só lugar.',
     statusRealized: 'Realizada',
     viewEdition: (year: number) => `Ver edição ${year} →`,
     contents: {

@@ -1,12 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useI18n } from '../i18n/LanguageProvider';
 import { EDITION_2026 } from '../data/editions';
-import type { SessionItem } from '../data/scheduleData';
 import { PageHeader } from '../components/PageHeader';
 import { EditionNumbers } from '../components/EditionNumbers';
 import { About } from '../components/About';
-import { Schedule } from '../components/Schedule';
-import { SessionModal } from '../components/SessionModal';
 import { Speakers } from '../components/Speakers';
 import { Venue } from '../components/Venue';
 import { EditionPartners } from '../components/EditionPartners';
@@ -15,7 +12,6 @@ import { CtaBanner } from '../components/CtaBanner';
 /** /2026 — registro da edição realizada em 18/09/2026 na Sede da ONU. */
 export const Edition2026Page: React.FC = () => {
   const { t, pick } = useI18n();
-  const [activeSession, setActiveSession] = useState<SessionItem | null>(null);
   const edition = EDITION_2026;
   const s = t.edition.sections;
 
@@ -33,7 +29,6 @@ export const Edition2026Page: React.FC = () => {
         subtitle={edition.summary && pick(edition.summary)}
         jumps={[
           { label: s.about, href: '/2026#sobre' },
-          { label: s.schedule, href: '/2026#programacao' },
           { label: s.speakers, href: '/2026#palestrantes' },
           { label: s.venue, href: '/2026#local' },
           { label: s.partners, href: '/2026#parceiros' },
@@ -45,7 +40,6 @@ export const Edition2026Page: React.FC = () => {
       </PageHeader>
 
       <About />
-      <Schedule onSelectSession={setActiveSession} />
       <Speakers />
       <Venue />
 
@@ -64,7 +58,6 @@ export const Edition2026Page: React.FC = () => {
       </section>
 
       <CtaBanner />
-      <SessionModal session={activeSession} onClose={() => setActiveSession(null)} />
     </>
   );
 };

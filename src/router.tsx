@@ -19,7 +19,6 @@ const KNOWN_ROUTES: readonly RoutePath[] = ['/', '/edicoes', '/2026', '/2025'];
  */
 const LEGACY_HOME_ANCHORS: Record<string, string> = {
   sobre: '/2026#sobre',
-  programacao: '/2026#programacao',
   palestrantes: '/2026#palestrantes',
   local: '/2026#local',
   galeria: '/#galeria-2025',
