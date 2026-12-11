@@ -136,9 +136,10 @@ export const EDITION_2026: PastEdition = {
   numbers: {
     sessions: CONTENT_SESSIONS.length,
     speakers: SPEAKERS_DATA.length,
-    // TODO(comunicação): público oficial da edição 2026. O "300 lideranças"
-    // citado no material de patrocínio era a capacidade prevista, não o público.
-    audience: null,
+    // Público do relatório pós-evento 2026 ("Público de 249 pessoas"). Confirmar que
+    // é o público presente. O "300 lideranças" do material de patrocínio era a
+    // capacidade prevista, não o público.
+    audience: 249,
     photos: null, // TODO(comunicação): fotos oficiais da edição 2026 ainda não estão no repositório.
   },
   hasSchedule: true,
